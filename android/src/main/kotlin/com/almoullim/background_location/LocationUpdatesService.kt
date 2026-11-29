@@ -376,7 +376,7 @@ class LocationUpdatesService : Service(), MethodChannel.MethodCallHandler {
                 { done -> probeFreshLocation(done) }, { done -> renewLocationSubscription(done) })
             healthOwner = java.lang.ref.WeakReference(this)
             NOTIFICATION_CHANNEL_ID = "map_alarm_native_tracking"
-            NOTIFICATION_TITLE = "Map Alarm is active"
+            NOTIFICATION_TITLE = "ReachBell is active"
             NOTIFICATION_MESSAGE = "Background location tracking is running"
             NOTIFICATION_ACTION = "EXIT ALARM"
             NOTIFICATION_ACTION_CALLBACK = 0L
@@ -700,7 +700,7 @@ class LocationUpdatesService : Service(), MethodChannel.MethodCallHandler {
     private fun restoreNativeAlarm(state: Map<String, Any?>, alert: Boolean = false) {
         if (state["tripId"] != nativeTripId || state["phase"] != "RINGING") return
         NOTIFICATION_CHANNEL_ID = "map_alarm_native_ringing"
-        NOTIFICATION_TITLE = "MAP ALARM"
+        NOTIFICATION_TITLE = "ReachBell"
         NOTIFICATION_MESSAGE = "You are approaching ${state["destinationName"]}"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(NOTIFICATION_CHANNEL_ID, "Destination alarm", NotificationManager.IMPORTANCE_HIGH)
